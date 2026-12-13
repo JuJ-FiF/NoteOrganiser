@@ -1,0 +1,26 @@
+[project]
+name = "noteorganiser"
+version = "0.3.1"
+description = "Lokale Notizen und Checklisten"
+requires-python = ">=3.11,<3.13"
+dependencies = ["flet==1.0.3"]
+
+[tool.flet]
+org = "de.jujfif"
+product = "NoteOrganiser"
+company = "JuJ-FiF"
+permissions = ["internet"]
+
+[tool.flet.app]
+exclude = ["tests", "__pycache__", "build"]
+
+[tool.flet.android]
+dependencies = ["pyjnius==1.6.1"]
+
+[tool.flet.android.permissions]
+"android.permission.INTERNET" = true
+"android.permission.REQUEST_INSTALL_PACKAGES" = true
+
+[tool.flet.template]
+url = "../../FletTemplates/NoAndroidNavBar/build"
+
