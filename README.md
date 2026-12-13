@@ -32,9 +32,16 @@ Pro Datei sind 10 MiB möglich, insgesamt 64 MiB inklusive Papierkorb.
 
 Tabellen zeigen Spaltenköpfe, Zeilennummern und ein Raster. Über das Menü im
 Spaltenkopf lassen sich Name und Typ ändern. Unterstützt werden Text, Zahl,
-Datum, Checkbox und Auswahl mit eigenen Werten. Zellen lassen sich per Klick
-bearbeiten, Checkboxen direkt abhaken. Bei einem inkompatiblen Typwechsel
+Datum, Checkbox und Auswahl mit eigenen Werten. Text, Zahlen und Datum lassen
+sich direkt in der Zelle eingeben. Enter wechselt zum nächsten Eingabefeld.
+Bei einem inkompatiblen Typwechsel
 zeigt die App die betroffene Zeile an und behält die bisherigen Werte bei.
+Ein Tipp auf einen Spaltenkopf sortiert auf- oder absteigend. Leere Zellen
+stehen am Ende. Während der Eingabe bleiben Zeilen an ihrer Position.
+Die Tabellenleiste bietet beim Sortieren Optionen zum Aktualisieren und
+Aufheben der Reihenfolge.
+Ziehe den Griff an der Trennlinie zwischen zwei Spalten, um die linke
+Spalte zu ändern. Die Breite wird pro Spalte gespeichert.
 
 ## Projekte und Termine
 

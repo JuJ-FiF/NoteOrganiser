@@ -2,6 +2,7 @@
 
 import re
 from datetime import date, datetime
+from decimal import Decimal
 
 
 COLUMN_TYPES = {
@@ -75,3 +76,24 @@ def convert_column(rows, index, column, previous_type):
         except ValueError as error:
             raise ValueError(f"Zeile {position}: {error}") from error
     return converted
+
+
+def sorted_table_rows(rows, column, index, descending=False):
+    """Return original row indices in sorted order. Empty cells always come last."""
+    kind = column["type"]
+    filled = []
+    empty = []
+    for row_index, row in enumerate(rows):
+        value = row[index]
+        if value is None or value == "":
+            empty.append(row_index)
+            continue
+        if kind == "number":
+            key = Decimal(value)
+        elif kind == "checkbox":
+            key = value
+        else:
+            key = value.casefold()
+        filled.append((row_index, key))
+    filled.sort(key=lambda pair: pair[1], reverse=descending)
+    return [row_index for row_index, _ in filled] + empty

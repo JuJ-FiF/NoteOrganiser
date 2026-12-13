@@ -12,7 +12,7 @@ from unittest.mock import patch
 from Utils.note_types import NOTE_TYPES, budget_totals, parse_euros, safe_link
 from Utils.schedule import parse_due, scheduled_items
 from Utils.store import Store
-from Utils.table import cell_label, convert_column, parse_cell, table_columns
+from Utils.table import cell_label, convert_column, parse_cell, sorted_table_rows, table_columns
 from Utils.updater import APP_VERSION, check_for_update, version_tuple
 
 
@@ -185,6 +185,21 @@ class StoreTests(unittest.TestCase):
 
 
 class SpecializedNoteTests(unittest.TestCase):
+    def test_table_sort_is_type_aware_and_keeps_empty_cells_last(self):
+        examples = [
+            ("number", ["10", None, "-2.50", "2", "2.0"], [2, 3, 4, 0, 1], [0, 3, 4, 2, 1]),
+            ("date", ["2027-01-02", "", "2026-12-31"], [2, 0, 1], [0, 2, 1]),
+            ("text", ["Zug", "bus", None, "Hotel"], [1, 3, 0, 2], [0, 3, 1, 2]),
+            ("checkbox", [True, None, False], [2, 0, 1], [0, 2, 1]),
+        ]
+        for kind, values, ascending, descending in examples:
+            with self.subTest(kind=kind):
+                rows = [[value] for value in values]
+                column = {"type": kind}
+                self.assertEqual(sorted_table_rows(rows, column, 0), ascending)
+                self.assertEqual(sorted_table_rows(rows, column, 0, descending=True), descending)
+                self.assertEqual([row[0] for row in rows], values)
+
     def test_existing_table_columns_open_as_text(self):
         table = {"columns": ["Name", "Erledigt"], "rows": [["Bus", "Ja"], ["Hotel", "Nein"]]}
         columns = table_columns(table["columns"])
